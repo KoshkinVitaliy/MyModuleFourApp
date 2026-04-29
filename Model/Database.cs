@@ -52,7 +52,35 @@ namespace MyModuleFourApp.Model
 
         public static bool AddUser(User user)
         {
-            return false;
+            string query = $"INSERT INTO Users(Login, Password, RoleId, CustomerId) " +
+                $"VALUES('{user.Login}', '{user.Password}', '{user.RoleId}', '{user.CustomerId}')";
+
+            try
+            {
+                SqlCommand command = new SqlCommand(query, sqlConnection);
+                sqlConnection.Open();
+
+                if(command.ExecuteNonQuery() == 1)
+                {
+                    MessageBox.Show($"Пользователь успешно добавлен", "Информация",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show($"Не удалось добавить нового пользователя!", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+
+                    return false;
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"{ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
         }
 
         public static void UnBlockUser(int userId)
@@ -62,7 +90,42 @@ namespace MyModuleFourApp.Model
 
         public static List<User> GetUsers()
         {
-            return null;
+            string query = "SELECT * FROM Users";
+            List<User> users = new List<User>();
+
+            SqlDataAdapter adapter = new SqlDataAdapter();
+            DataTable table = new DataTable();
+
+            try
+            {
+                SqlCommand command = new SqlCommand(query, sqlConnection);
+
+                adapter.SelectCommand = command;
+                adapter.Fill(table);
+
+                for (int i=0; i < table.Rows.Count; i++)
+                {
+                    users.Add(new User
+                    {
+                        Id = table.Rows[i].Field<int>("Id"),
+                        Login = table.Rows[i].Field<string>("Login"),
+                        Password = table.Rows[i].Field<string>("Password"),
+                        RoleId = table.Rows[i].Field<int>("RoleId"),
+                        IsBlocked = table.Rows[i].Field<bool>("IsBlocked"),
+                        CustomerId = table.Rows[i].Field<string>("CustomerId")
+                    });
+                }
+
+                return users;
+                
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"{ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+
+                return null;
+            }
         }
     }
 }

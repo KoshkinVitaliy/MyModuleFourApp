@@ -34,7 +34,8 @@
             Margin="0 30 0 0"
             Width="250"
             Height="40"
-            Cursor ="Hand"/>
+            Cursor ="Hand"
+                    Click="Registrate_User_Button_Click"/>
         </StackPanel>
     </Grid>
 </Window>

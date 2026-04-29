@@ -26,6 +26,7 @@ namespace MyModuleFourApp.Model
             CustomerId = customerId;
         }
 
+        public User() { }
         public User(string login, string password,
             int roleId, bool isBlocked, string customerId)
         {

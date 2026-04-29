@@ -36,7 +36,8 @@
                     Width="300"
                     Height="40"
                     FontSize="18"
-                    Margin="20"/>
+                    Margin="20"
+                    Click="Update_Data_Button_Click"/>
         </StackPanel>
     </Grid>
 </Window>

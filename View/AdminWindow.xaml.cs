@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MyModuleFourApp.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,12 +23,19 @@ namespace MyModuleFourApp.View
         public AdminWindow()
         {
             InitializeComponent();
+
+            UsersDataGrid.ItemsSource = Database.GetUsers();
         }
 
         private void Add_User_Button_Click(object sender, RoutedEventArgs e)
         {
             Window regWindow = new RegistrationWindow();
             regWindow.Show();
+        }
+
+        private void Update_Data_Button_Click(object sender, RoutedEventArgs e)
+        {
+            UsersDataGrid.ItemsSource = Database.GetUsers();
         }
     }
 }

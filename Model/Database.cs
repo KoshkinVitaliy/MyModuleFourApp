@@ -83,9 +83,60 @@ namespace MyModuleFourApp.Model
             }
         }
 
+        public static void BlockUser(string login)
+        {
+            string query = $"UPDATE Users SET IsBlocked = 1 WHERE Login = '{login}'";
+
+            try
+            {
+                SqlCommand command = new SqlCommand(query, sqlConnection);
+                sqlConnection.Open();
+
+                if (command.ExecuteNonQuery() == 1)
+                {
+                    MessageBox.Show($"Пользователь заблокирован!", "Информация",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    MessageBox.Show($"Не удалось заблокировать пользователя!", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                sqlConnection.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"{ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         public static void UnBlockUser(int userId)
         {
+            string query = $"UPDATE Users SET IsBlocked = 0 WHERE Id = {userId}";
 
+            try
+            {
+                SqlCommand command = new SqlCommand(query, sqlConnection);
+                sqlConnection.Open();
+
+                if (command.ExecuteNonQuery() == 1)
+                {
+                    MessageBox.Show($"Пользователь разблокирован!", "Информация",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    MessageBox.Show($"Не удалось разблокировать пользователя!", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                sqlConnection.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"{ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         public static List<User> GetUsers()

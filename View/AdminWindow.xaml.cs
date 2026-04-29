@@ -37,5 +37,13 @@ namespace MyModuleFourApp.View
         {
             UsersDataGrid.ItemsSource = Database.GetUsers();
         }
+
+        private void Unblock_Button_Click(object sender, RoutedEventArgs e)
+        {
+            User user = (User)UsersDataGrid.SelectedItem;
+            if (user != null) {
+                Database.UnBlockUser(user.Id);
+            }
+        }
     }
 }

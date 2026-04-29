@@ -31,6 +31,7 @@
                      Height="30"
                      VerticalContentAlignment="Center"/>
             <Button Content="Авторизоваться"
+                    x:Name="AuthBtn"
                     Margin="0 30 0 0"
                     Width="150"
                     Height="40"

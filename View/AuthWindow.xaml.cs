@@ -22,6 +22,7 @@ namespace MyModuleFourApp.View
     {
         private string login;
         private string password;
+        private static int counterOfTries = 0;
         public AuthWindow()
         {
             InitializeComponent();
@@ -51,8 +52,20 @@ namespace MyModuleFourApp.View
             }
             else
             {
+                counterOfTries++;
+
                 MessageBox.Show("Неправильный логин или пароль!", "Ошибка",
                     MessageBoxButton.OK, MessageBoxImage.Error);
+
+                if(counterOfTries >= 3)
+                {
+
+                    Database.BlockUser(login);
+                    MessageBox.Show("Вы заблокированы! Пожалуйста, обратитесь к администратору!", "Предупреждение",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+
+                    AuthBtn.IsEnabled = false;
+                }
             }
         }
 
